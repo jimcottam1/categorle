@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Categorle — a daily attribute-guessing game. A new category every day of the week.">
+  <meta name="theme-color" content="#121213">
+  <title>Categorle</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <span class="header-title">Categorle</span>
+    <div class="header-btns">
+      <button class="icon-btn" id="btn-how" aria-label="How to play" title="How to play">?</button>
+      <button class="icon-btn" id="btn-schedule" aria-label="Category schedule" title="Weekly schedule">📅</button>
+      <button class="icon-btn" id="btn-stats" aria-label="Statistics" title="Statistics">📊</button>
+    </div>
+  </header>
+
+  <!-- Today's category -->
+  <div class="category-banner">
+    <div class="category-label">
+      <span id="category-emoji"></span>
+      <span id="category-name"></span>
+    </div>
+    <div class="category-day" id="category-day"></div>
+  </div>
+
+  <!-- Guess grid -->
+  <div class="grid-container">
+    <div id="grid"></div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-area" id="input-area">
+    <div class="input-row">
+      <input
+        id="guess-input"
+        class="guess-input"
+        type="text"
+        placeholder="Type your guess…"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+        aria-label="Guess input"
+        aria-autocomplete="list"
+        aria-controls="autocomplete-list"
+      >
+      <button class="guess-btn" id="guess-btn">Guess</button>
+    </div>
+    <ul class="autocomplete" id="autocomplete-list" role="listbox" hidden></ul>
+  </div>
+
+  <!-- End-of-game panel (hidden until game ends) -->
+  <div class="end-panel" id="end-panel" hidden>
+    <div class="end-title" id="end-title"></div>
+    <div class="end-answer" id="end-answer"></div>
+    <div class="end-btns">
+      <button class="btn btn--primary" id="btn-share">Share 📋</button>
+      <button class="btn" id="btn-stats-end">Stats 📊</button>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="modal-how" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-how-title">
+      <button class="modal-close" id="close-how" aria-label="Close">✕</button>
+      <h2 class="modal-title" id="modal-how-title">How to Play</h2>
+      <div class="how-step"><span class="how-emoji">🎯</span><span class="how-text">Guess today's <strong>mystery item</strong> from the daily category — you get <strong>6 attempts</strong>.</span></div>
+      <div class="how-step"><span class="how-emoji">⌨️</span><span class="how-text">Type a name and pick from the <strong>autocomplete list</strong>. Only valid items from the category are accepted.</span></div>
+      <div class="how-step"><span class="how-emoji">🟩</span><span class="how-text"><strong>Green</strong> — exact match for that attribute.</span></div>
+      <div class="how-step"><span class="how-emoji">⬆️⬇️</span><span class="how-text"><strong>Arrows</strong> — numeric attribute: the answer is <strong>higher</strong> or <strong>lower</strong> than your guess.</span></div>
+      <div class="how-step"><span class="how-emoji">🟥</span><span class="how-text"><strong>Red</strong> — this attribute does not match.</span></div>
+      <div class="how-step"><span class="how-emoji">📅</span><span class="how-text">A <strong>new category</strong> every day of the week — Countries, Movies, Athletes, Music Artists, Cities, Animals, Sports.</span></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot legend-dot--green"></div> Correct</div>
+        <div class="legend-item"><div class="legend-dot legend-dot--yellow"></div> Close (numeric)</div>
+        <div class="legend-item"><div class="legend-dot legend-dot--red"></div> Wrong</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-stats" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-stats-title">
+      <button class="modal-close" id="close-stats" aria-label="Close">✕</button>
+      <h2 class="modal-title" id="modal-stats-title">Statistics</h2>
+      <div id="stats-content"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-schedule" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-schedule-title">
+      <button class="modal-close" id="close-schedule" aria-label="Close">✕</button>
+      <h2 class="modal-title" id="modal-schedule-title">Weekly Schedule</h2>
+      <div id="schedule-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
