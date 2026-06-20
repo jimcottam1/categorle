@@ -56,6 +56,7 @@ if (saved?.categoryId === category.id) {
     renderRemainingEmpty(0);
     showEndPanel(saved.won);
     inputAreaEl.hidden = true;
+    setTimeout(() => showToast('Already played today — come back tomorrow for a new category! 🎯', 4000), 800);
   } else {
     renderRemainingEmpty(MAX_GUESSES - guesses.length);
   }
