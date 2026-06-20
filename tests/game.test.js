@@ -168,6 +168,19 @@ describe('MAX_GUESSES', () => {
 // localStorage persistence
 // ---------------------------------------------------------------------------
 
+describe('first-visit detection', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('no categorle_stats key when localStorage is empty', () => {
+    expect(localStorage.getItem('categorle_stats')).toBeNull();
+  });
+
+  it('categorle_stats key exists after first saveStats call', () => {
+    saveStats(loadStats());
+    expect(localStorage.getItem('categorle_stats')).not.toBeNull();
+  });
+});
+
 describe('state persistence', () => {
   beforeEach(() => localStorage.clear());
 

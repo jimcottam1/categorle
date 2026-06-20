@@ -61,6 +61,10 @@ if (saved?.categoryId === category.id) {
   }
 } else {
   renderRemainingEmpty(MAX_GUESSES);
+  // First ever visit — no stats record means never played
+  if (!localStorage.getItem('categorle_stats')) {
+    openModal('modal-how');
+  }
 }
 
 // ---------------------------------------------------------------------------
